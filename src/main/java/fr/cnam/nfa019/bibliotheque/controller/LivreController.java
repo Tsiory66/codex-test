@@ -1,0 +1,3 @@
+package fr.cnam.nfa019.bibliotheque.controller;
+import fr.cnam.nfa019.bibliotheque.dao.LivreDAO;import fr.cnam.nfa019.bibliotheque.model.Livre;import java.sql.SQLException;import java.util.List;
+public class LivreController{private final LivreDAO dao=new LivreDAO();public List<Livre> lister()throws SQLException{return dao.findAll();}public List<Livre> disponibles()throws SQLException{return dao.findAvailable();}public List<Livre> rechercher(String q)throws SQLException{return dao.search(q);}public void enregistrer(Livre l)throws SQLException{if(l.getIdLivre()==0)dao.create(l);else dao.update(l);}public void supprimer(int id)throws SQLException{dao.delete(id);}}

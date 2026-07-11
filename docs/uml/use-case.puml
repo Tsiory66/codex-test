@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+actor "Gérant" as Gerant
+rectangle "Application Gestion de Bibliothèque" {
+  usecase "Gérer les clients" as UC1
+  usecase "Gérer les livres" as UC2
+  usecase "Consulter disponibilité" as UC3
+  usecase "Enregistrer un emprunt" as UC4
+  usecase "Enregistrer un retour" as UC5
+  usecase "Consulter historique" as UC6
+}
+Gerant --> UC1
+Gerant --> UC2
+Gerant --> UC3
+Gerant --> UC4
+Gerant --> UC5
+Gerant --> UC6
+UC4 .> UC3 : <<include>>
+@enduml
