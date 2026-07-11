@@ -1,0 +1,17 @@
+@startuml
+start
+:Le gérant sélectionne un client et un livre;
+if (Livre disponible ?) then (oui)
+  :Créer emprunt avec date du jour;
+  :Marquer le livre comme emprunté;
+else (non)
+  :Afficher un message d'erreur;
+endif
+:Liste des emprunts en cours;
+if (Retour demandé ?) then (oui)
+  :Sélectionner l'emprunt en cours;
+  :Renseigner date_retour_effective;
+  :Marquer le livre disponible;
+endif
+stop
+@enduml

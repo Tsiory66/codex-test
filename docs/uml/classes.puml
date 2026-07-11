@@ -1,0 +1,28 @@
+@startuml
+class DatabaseConnection { -instance; +getInstance(); +getConnection() }
+class Client { idClient; nom; prenom; email; telephone }
+class Livre { idLivre; isbn; titre; auteur; disponible }
+class Emprunt { idEmprunt; idClient; idLivre; dateEmprunt; dateRetourEffective }
+class ClientDAO { +create(); +findAll(); +search(); +update(); +delete() }
+class LivreDAO { +create(); +findAll(); +findAvailable(); +updateDisponibilite(); +delete() }
+class EmpruntDAO { +emprunter(); +retourner(); +findEnCours(); +findHistorique() }
+class ClientController
+class LivreController
+class EmpruntController
+class MainFrame
+class ClientsPanel
+class LivresPanel
+class GestionEmpruntsPanel
+ClientDAO --> DatabaseConnection
+LivreDAO --> DatabaseConnection
+EmpruntDAO --> DatabaseConnection
+ClientController --> ClientDAO
+LivreController --> LivreDAO
+EmpruntController --> EmpruntDAO
+ClientsPanel --> ClientController
+LivresPanel --> LivreController
+GestionEmpruntsPanel --> EmpruntController
+MainFrame *-- ClientsPanel
+MainFrame *-- LivresPanel
+MainFrame *-- GestionEmpruntsPanel
+@enduml

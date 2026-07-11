@@ -1,0 +1,3 @@
+package fr.cnam.nfa019.bibliotheque.controller;
+import fr.cnam.nfa019.bibliotheque.dao.EmpruntDAO;import fr.cnam.nfa019.bibliotheque.model.Emprunt;import java.sql.SQLException;import java.util.List;
+public class EmpruntController{private final EmpruntDAO dao=new EmpruntDAO();public void emprunter(int idClient,int idLivre)throws SQLException{dao.emprunter(idClient,idLivre);}public void retourner(int idEmprunt)throws SQLException{dao.retourner(idEmprunt);}public List<Emprunt> enCours()throws SQLException{return dao.findEnCours();}public List<Emprunt> historique()throws SQLException{return dao.findHistorique();}}
